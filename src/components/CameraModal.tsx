@@ -1,4 +1,4 @@
-import {Image, Pressable, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React, {useRef, useState} from 'react';
 import {
   Camera,
@@ -101,7 +101,8 @@ const CameraModal = () => {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
+        
       {showImageUri ? (
         <>
         <Image
@@ -109,7 +110,7 @@ const CameraModal = () => {
           style={styles.cameraPreview}
           resizeMode="contain"
         />
-        <Pressable onPress={() => navigation.navigate('CameraScreen', { imageUri: showImageUri })} style={styles.closeButton}>
+        <Pressable onPress={() => navigation.navigate('TextRecognitionScreen', { imageUri: showImageUri })} style={styles.closeButton}>
           <Text style={styles.closeButtonText}>Process Image</Text>
         </Pressable>
         </>
@@ -134,7 +135,7 @@ const CameraModal = () => {
           </View>
         </>
       )}
-    </View>
+    </ScrollView>
   );
 };
 

@@ -8,21 +8,37 @@ import { RootStackParamList } from '../types/navigation'
 const Home = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>()
   return (
-    <View>
-      <Text>Home</Text>
-      <Pressable onPress={() => navigation.navigate('CameraScreen', { imageUri: '' })} style={styles.button}>
+    <View style={styles.container}>
+      <Text style={styles.title}>Home</Text>
+      <Pressable onPress={() => navigation.navigate('TextRecognitionScreen', { imageUri: '' })} style={styles.button}>
         <Text style={styles.buttonText}>Text Recognition</Text>
       </Pressable>
-      {/* <Pressable onPress={() => navigation.navigate('CameraExample')} style={styles.button}>
-        <Text style={styles.buttonText}>Camera Example</Text>
-      </Pressable> */}
+      <Pressable onPress={() => navigation.navigate('ImageLabeling')} style={styles.button}>
+        <Text style={styles.buttonText}>Image Labeling</Text>
+      </Pressable>
+      <Pressable onPress={() => navigation.navigate('BarcodeScanner')} style={styles.button}>
+        <Text style={styles.buttonText}>Barcode Scanning</Text>
+      </Pressable>
+      <Pressable onPress={() => navigation.navigate('FaceDetection')} style={styles.button}>
+        <Text style={styles.buttonText}>Face Detection</Text>
+      </Pressable>
     </View>
   )
-}
+};
 
-export default Home
+export default Home;
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    margin: 10,
+  },
   button: {
     padding: 10,
     backgroundColor: 'blue',
@@ -34,4 +50,4 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
   },
-})
+});

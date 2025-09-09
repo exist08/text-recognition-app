@@ -5,5 +5,5 @@ export type RootStackParamList = {
   FaceDetection: undefined
   CameraExample: undefined
   CameraModal: undefined
-  CameraScreen: { imageUri?: string }
+  TextRecognitionScreen: { imageUri?: string }
 }
